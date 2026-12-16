@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الأستاذ سعيد حمدي دغيم | محامي ومستشار قانوني</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-dark: #0a0b0d;
-            --bg-card: #14161a;
+            --bg-dark: #090a0c;
+            --bg-card: #121418;
+            --bg-input: #1a1d24;
             --gold: #d4af37;
             --gold-light: #f3d576;
             --text-main: #f5f5f5;
             --text-muted: #a0a5b1;
             --whatsapp: #25d366;
             --facebook: #1877f2;
-            --phone: #d4af37;
         }
 
         * {
@@ -26,6 +26,10 @@
             font-family: 'Cairo', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
@@ -33,41 +37,71 @@
             overflow-x: hidden;
         }
 
-        /* Header / Navbar */
+        /* Header / Navbar - مضبوط للموبايل سطر واحد */
         header {
-            background: rgba(10, 11, 13, 0.95);
+            background: rgba(9, 10, 12, 0.96);
             border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-            padding: 15px 5%;
+            padding: 10px 4%;
             position: sticky;
             top: 0;
             z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            backdrop-filter: blur(10px);
+            gap: 10px;
+            backdrop-filter: blur(12px);
         }
 
-        .logo {
+        .logo-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: var(--gold);
+            gap: 10px;
+            text-decoration: none;
+            min-width: 0;
         }
 
-        .logo i {
-            font-size: 1.6rem;
+        .logo-brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text .ar-name {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        .logo-text .en-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
         .header-cta {
             background: linear-gradient(135deg, var(--gold), #b59021);
             color: #000;
-            padding: 8px 20px;
+            padding: 7px 14px;
             border-radius: 50px;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 0.9rem;
+            font-weight: 800;
+            font-size: 0.82rem;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
             transition: transform 0.3s ease;
         }
 
@@ -77,17 +111,17 @@
 
         /* Hero Section */
         .hero {
-            padding: 70px 5% 60px;
+            padding: 45px 5% 55px;
             text-align: center;
-            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 70%);
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 70%);
             border-bottom: 1px solid rgba(212, 175, 55, 0.15);
         }
 
         .hero-avatar-wrapper {
             position: relative;
-            width: 170px;
-            height: 170px;
-            margin: 0 auto 25px;
+            width: 155px;
+            height: 155px;
+            margin: 0 auto 20px;
         }
 
         .hero-avatar {
@@ -96,45 +130,61 @@
             border-radius: 50%;
             object-fit: cover;
             object-position: top;
-            border: 4px solid var(--gold);
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            background-color: var(--bg-card);
         }
 
         .hero-badge {
             position: absolute;
-            bottom: 5px;
-            right: 5px;
+            bottom: 4px;
+            right: 4px;
             background: var(--gold);
             color: #000;
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 1rem;
             border: 3px solid var(--bg-dark);
         }
 
         .hero h1 {
-            font-size: 2.3rem;
+            font-size: 2rem;
             font-weight: 900;
             color: var(--gold-light);
-            margin-bottom: 8px;
+            margin-bottom: 2px;
+        }
+
+        .hero .en-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            direction: ltr;
         }
 
         .hero .subtitle {
-            font-size: 1.25rem;
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             color: var(--text-main);
-            font-weight: 600;
-            margin-bottom: 15px;
+            padding: 4px 18px;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 18px;
         }
 
         .hero p {
-            max-width: 650px;
-            margin: 0 auto 35px;
+            max-width: 620px;
+            margin: 0 auto 30px;
             color: var(--text-muted);
-            font-size: 1.05rem;
+            font-size: 0.98rem;
         }
 
         /* Photo Contact Icons Bar */
@@ -142,8 +192,8 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 25px;
-            margin-top: 20px;
+            gap: 24px;
+            margin-top: 15px;
         }
 
         .photo-icon-card {
@@ -152,22 +202,22 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             transition: transform 0.3s ease;
         }
 
         .photo-icon-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
         }
 
         .photo-icon-ring {
             position: relative;
-            width: 85px;
-            height: 85px;
+            width: 82px;
+            height: 82px;
             border-radius: 50%;
             padding: 3px;
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
         }
 
         .photo-icon-ring img {
@@ -177,20 +227,21 @@
             object-fit: cover;
             object-position: top;
             display: block;
+            background-color: var(--bg-card);
         }
 
         .mini-badge {
             position: absolute;
             bottom: -2px;
             left: -2px;
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #fff;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border: 2px solid var(--bg-dark);
         }
 
@@ -199,49 +250,151 @@
         .badge-fb { background: var(--facebook); }
 
         .photo-icon-card span {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--gold-light);
         }
 
         /* Sections General */
         section {
-            padding: 60px 5%;
-            max-width: 1100px;
+            padding: 55px 5%;
+            max-width: 1050px;
             margin: 0 auto;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 35px;
         }
 
         .section-title h2 {
-            font-size: 1.9rem;
+            font-size: 1.75rem;
+            font-weight: 900;
             color: var(--gold);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .section-title .line {
-            width: 70px;
+            width: 65px;
             height: 3px;
             background: var(--gold);
             margin: 0 auto;
             border-radius: 2px;
         }
 
+        /* Section Banner Image */
+        .section-banner {
+            width: 100%;
+            max-width: 750px;
+            height: 240px;
+            margin: 0 auto 35px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .section-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* Consultation Form Section */
+        .consult-wrapper {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px 24px;
+            max-width: 750px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .consult-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px;
+            padding: 12px 15px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-wa-btn {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #25d366, #1ebe57);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-wa-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+        }
+
         /* Specialties Cards */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
         }
 
         .service-card {
             background: var(--bg-card);
             border: 1px solid rgba(212, 175, 55, 0.2);
             border-radius: 16px;
-            padding: 30px 22px;
+            padding: 28px 20px;
             text-align: center;
             transition: all 0.3s ease;
         }
@@ -253,20 +406,20 @@
         }
 
         .service-card i {
-            font-size: 2.3rem;
+            font-size: 2.1rem;
             color: var(--gold);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .service-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 10px;
+            font-size: 1.18rem;
+            margin-bottom: 8px;
             color: var(--text-main);
         }
 
         .service-card p {
             color: var(--text-muted);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         /* Office & Contact Info */
@@ -274,51 +427,51 @@
             background: var(--bg-card);
             border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 18px;
-            padding: 35px 25px;
+            padding: 30px 20px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
             text-align: center;
         }
 
         .info-item i {
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             color: var(--gold);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .info-item h4 {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: var(--gold-light);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .info-item p, .info-item a {
             color: var(--text-main);
             text-decoration: none;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         /* Developer Footer Section */
         .dev-footer {
-            background: #060709;
+            background: #050608;
             border-top: 1px solid rgba(212, 175, 55, 0.2);
             padding: 45px 5% 30px;
-            margin-top: 40px;
+            margin-top: 30px;
             text-align: center;
         }
 
         .dev-card {
-            max-width: 680px;
+            max-width: 650px;
             margin: 0 auto 25px;
-            background: linear-gradient(145deg, #111318, #181b22);
+            background: linear-gradient(145deg, #101217, #171a21);
             border: 1px solid rgba(37, 211, 102, 0.35);
             border-radius: 20px;
-            padding: 25px;
+            padding: 25px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
         }
 
         .dev-wa-avatar {
@@ -328,7 +481,7 @@
             border-radius: 50%;
             display: block;
             border: 3px solid var(--whatsapp);
-            box-shadow: 0 0 20px rgba(37, 211, 102, 0.35);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
             transition: transform 0.3s ease;
         }
 
@@ -342,6 +495,7 @@
             border-radius: 50%;
             object-fit: cover;
             object-position: top;
+            display: block;
         }
 
         .dev-wa-avatar .wa-float {
@@ -356,35 +510,35 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
-            border: 2px solid #060709;
+            font-size: 0.9rem;
+            border: 2px solid #050608;
         }
 
         .dev-info h4 {
             color: #fff;
-            font-size: 1.15rem;
-            margin-bottom: 5px;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
         }
 
         .dev-info p {
             color: var(--text-muted);
-            font-size: 0.92rem;
-            max-width: 520px;
-            margin: 0 auto 12px;
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin: 0 auto 14px;
         }
 
         .dev-wa-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(37, 211, 102, 0.15);
+            background: rgba(37, 211, 102, 0.14);
             color: var(--whatsapp);
             border: 1px solid var(--whatsapp);
-            padding: 7px 18px;
+            padding: 8px 18px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             transition: all 0.3s ease;
         }
 
@@ -395,12 +549,28 @@
 
         .copyright {
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
         }
 
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 1.8rem; }
-            .photo-icon-ring { width: 75px; height: 75px; }
+        @media (max-width: 650px) {
+            .consult-form {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.65rem;
+            }
+            .hero .en-title {
+                font-size: 1rem;
+            }
+            .section-banner {
+                height: 180px;
+            }
+            .logo-text .ar-name {
+                font-size: 0.9rem;
+            }
+            .logo-text .en-name {
+                font-size: 0.65rem;
+            }
         }
     </style>
 </head>
@@ -408,22 +578,26 @@
 
     <!-- Header -->
     <header>
-        <div class="logo">
-            <i class="fa-solid fa-scale-balanced"></i>
-            <span>مكتب أ. سعيد دغيم</span>
-        </div>
-        <a href="https://wa.me/201206781851" target="_blank" class="header-cta">
-            <i class="fa-brands fa-whatsapp"></i> استشارة فورية
+        <a href="#" class="logo-brand">
+            <img src="logo.png" alt="">
+            <div class="logo-text">
+                <span class="ar-name">أ. سعيد حمدي دغيم</span>
+                <span class="en-name">Saed Hamdy Dogheim</span>
+            </div>
+        </a>
+        <a href="#consultation" class="header-cta">
+            <i class="fa-solid fa-scale-balanced"></i> احجز استشارة
         </a>
     </header>
 
     <!-- Hero Section -->
     <div class="hero">
         <div class="hero-avatar-wrapper">
-            <img src="1000056140.png" alt="الأستاذ سعيد حمدي دغيم" class="hero-avatar">
+            <img src="profile.jpg" alt="" class="hero-avatar">
             <div class="hero-badge"><i class="fa-solid fa-gavel"></i></div>
         </div>
         <h1>الأستاذ / سعيد حمدي دغيم</h1>
+        <div class="en-title">Counselor / Saed Hamdy Dogheim</div>
         <div class="subtitle">محامي حر ومستشار قانوني</div>
         <p>
             نقدم خدمات قانونية متكاملة ودفاعاً احترافياً أمام كافة المحاكم، مع الالتزام التام بأعلى معايير الدقة والسرية لحماية حقوق موكلينا.
@@ -434,7 +608,7 @@
             <!-- واتساب -->
             <a href="https://wa.me/201206781851" target="_blank" class="photo-icon-card">
                 <div class="photo-icon-ring">
-                    <img src="1000056143.jpg" alt="واتساب">
+                    <img src="whatsapp.jpg" alt="">
                     <div class="mini-badge badge-wa"><i class="fa-brands fa-whatsapp"></i></div>
                 </div>
                 <span>واتساب مباشر</span>
@@ -443,7 +617,7 @@
             <!-- اتصال هاتفي -->
             <a href="tel:01128114650" class="photo-icon-card">
                 <div class="photo-icon-ring">
-                    <img src="1000056043.jpg" alt="اتصال">
+                    <img src="phone.jpg" alt="">
                     <div class="mini-badge badge-call"><i class="fa-solid fa-phone"></i></div>
                 </div>
                 <span>اتصال هاتفي</span>
@@ -452,29 +626,77 @@
             <!-- فيسبوك -->
             <a href="https://www.facebook.com/share/1do2ohkSxC/?mibextid=wwXIfr" target="_blank" class="photo-icon-card">
                 <div class="photo-icon-ring">
-                    <img src="1000056049.jpg" alt="فيسبوك">
+                    <img src="facebook.jpg" alt="">
                     <div class="mini-badge badge-fb"><i class="fa-brands fa-facebook-f"></i></div>
                 </div>
                 <span>فيسبوك</span>
             </a>
-
-            <!-- استشارة سريعة -->
-            <a href="https://wa.me/201206781851?text=السلام%20عليكم%20أستاذ%20سعيد،%20أرغب%20في%20حجز%20استشارة%20قانونية" target="_blank" class="photo-icon-card">
-                <div class="photo-icon-ring">
-                    <img src="1000056140.png" alt="حجز موعد">
-                    <div class="mini-badge badge-wa"><i class="fa-solid fa-calendar-check"></i></div>
-                </div>
-                <span>حجز استشارة</span>
-            </a>
         </div>
     </div>
+
+    <!-- قسم الاستشارة القانونية الفورية (Form) -->
+    <section id="consultation">
+        <div class="section-title">
+            <h2>احجز استشارتك القانونية</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="section-banner">
+            <img src="consult.jpg" alt="">
+        </div>
+
+        <div class="consult-wrapper">
+            <form class="consult-form" id="waConsultForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label for="clientName">الاسم بالكامل *</label>
+                    <input type="text" id="clientName" placeholder="اكتب اسمك ثلاثي" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientPhone">رقم الهاتف / الواتساب *</label>
+                    <input type="tel" id="clientPhone" placeholder="مثال: 010xxxxxxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientAddress">العنوان / المنطقة *</label>
+                    <input type="text" id="clientAddress" placeholder="مثال: الخصوص - القليوبية" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="caseType">نوع القضية *</label>
+                    <select id="caseType" required>
+                        <option value="قضية جنائية">قضية جنائية</option>
+                        <option value="قضية مدنية">قضية مدنية</option>
+                        <option value="قضية تعويضات">قضية تعويضات</option>
+                        <option value="قضية أسرة (أحوال شخصية)">قضية أسرة (أحوال شخصية)</option>
+                        <option value="استشارة قانونية أخرى">استشارة قانونية أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="caseDetails">تفاصيل القضية أو الاستشارة *</label>
+                    <textarea id="caseDetails" placeholder="اشرح باختصار موضوع الاستشارة أو تفاصيل القضية..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-wa-btn">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
+                    إرسال الاستشارة عبر واتساب فوراً
+                </button>
+            </form>
+        </div>
+    </section>
 
     <!-- التخصصات القانونية -->
     <section id="services">
         <div class="section-title">
-            <h2>مجالات التخصص والخبرة</h2>
+            <h2>المجالات القانونية</h2>
             <div class="line"></div>
         </div>
+
+        <div class="section-banner">
+            <img src="fields.jpg" alt="">
+        </div>
+
         <div class="services-grid">
             <div class="service-card">
                 <i class="fa-solid fa-handcuffs"></i>
@@ -528,7 +750,7 @@
     <footer class="dev-footer">
         <div class="dev-card">
             <a href="https://wa.me/201098920188?text=أهلاً%20بشمهندس،%20شفت%20موقع%20الأستاذ%20سعيد%20وحابب%20أستفسر%20عن%20برمجة%20موقع%20أو%20تطبيق" target="_blank" class="dev-wa-avatar" title="تواصل مع مهندس البرمجيات واتساب">
-                <img src="1000055242.jpg" alt="مهندس برمجيات">
+                <img src="dev.jpg" alt="">
                 <div class="wa-float"><i class="fa-brands fa-whatsapp"></i></div>
             </a>
             <div class="dev-info">
@@ -545,6 +767,34 @@
             جميع الحقوق محفوظة © 2026 - مكتب الأستاذ سعيد حمدي دغيم للمحاماة
         </div>
     </footer>
+
+    <!-- Script لإرسال بيانات الفورم لواتساب المحامي -->
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const address = document.getElementById('clientAddress').value.trim();
+            const caseType = document.getElementById('caseType').value;
+            const details = document.getElementById('caseDetails').value.trim();
+
+            const message = 
+`السلام عليكم أستاذ سعيد، أرغب في طلب استشارة قانونية:
+━━━━━━━━━━━━━━
+👤 *الاسم:* ${name}
+📱 *الهاتف:* ${phone}
+📍 *العنوان:* ${address}
+⚖️ *نوع القضية:* ${caseType}
+📝 *التفاصيل:* 
+${details}
+━━━━━━━━━━━━━━`;
+
+            const lawyerWhatsApp = "201206781851";
+            const url = `https://wa.me/${lawyerWhatsApp}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
 
 </body>
 </html>
