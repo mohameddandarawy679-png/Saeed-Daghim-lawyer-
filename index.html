@@ -33,7 +33,7 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.75;
             overflow-x: hidden;
         }
 
@@ -58,11 +58,12 @@
             gap: 10px;
             text-decoration: none;
             min-width: 0;
+            cursor: pointer;
         }
 
         .logo-brand img {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             object-fit: contain;
             border-radius: 8px;
             flex-shrink: 0;
@@ -75,7 +76,7 @@
         }
 
         .logo-text .ar-name {
-            font-size: 0.98rem;
+            font-size: 0.92rem;
             font-weight: 900;
             color: var(--gold);
             white-space: nowrap;
@@ -83,35 +84,81 @@
 
         .logo-text .en-name {
             font-family: 'Playfair Display', serif;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: var(--text-muted);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             white-space: nowrap;
         }
 
+        /* ضبط حجم وتنسيق زرار احجز استشارة */
         .header-cta {
             background: linear-gradient(135deg, var(--gold), #b59021);
             color: #000;
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 50px;
-            text-decoration: none;
+            border: none;
+            cursor: pointer;
             font-weight: 800;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
-            transition: transform 0.3s ease;
+            transition: transform 0.25s ease;
         }
 
         .header-cta:hover {
-            transform: scale(1.05);
+            transform: scale(1.04);
+        }
+
+        /* Page Views System */
+        .view-page {
+            display: none;
+            animation: pageFade 0.3s ease forwards;
+        }
+
+        .view-page.active {
+            display: block;
+        }
+
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Back Navigation Bar for Subpages */
+        .subpage-topbar {
+            max-width: 820px;
+            margin: 22px auto 0;
+            padding: 0 4%;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .back-home-btn {
+            background: rgba(212, 175, 55, 0.14);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .back-home-btn:hover {
+            background: var(--gold);
+            color: #000;
         }
 
         /* Hero Section */
         .hero {
-            padding: 45px 4% 55px;
+            padding: 40px 4% 50px;
             text-align: center;
             background: radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 70%);
             border-bottom: 1px solid rgba(212, 175, 55, 0.15);
@@ -121,7 +168,7 @@
             position: relative;
             width: 155px;
             height: 155px;
-            margin: 0 auto 20px;
+            margin: 0 auto 18px;
         }
 
         .hero-avatar {
@@ -153,7 +200,7 @@
 
         /* اسم المحامي في سطر واحد على كل الشاشات */
         .hero h1 {
-            font-size: clamp(1.22rem, 5.4vw, 2.05rem);
+            font-size: clamp(1.2rem, 5.3vw, 2.05rem);
             font-weight: 900;
             color: var(--gold-light);
             margin-bottom: 4px;
@@ -162,11 +209,11 @@
 
         .hero .en-title {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(0.92rem, 3.6vw, 1.15rem);
+            font-size: clamp(0.9rem, 3.5vw, 1.15rem);
             font-weight: 700;
             color: var(--gold);
-            letter-spacing: 0.8px;
-            margin-bottom: 12px;
+            letter-spacing: 0.7px;
+            margin-bottom: 10px;
             direction: ltr;
             white-space: nowrap;
         }
@@ -178,19 +225,26 @@
             color: var(--text-main);
             padding: 4px 18px;
             border-radius: 50px;
-            font-size: 0.96rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
+        }
+
+        .hero .credentials {
+            color: var(--gold-light);
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         .hero p {
-            max-width: 620px;
-            margin: 0 auto 30px;
+            max-width: 650px;
+            margin: 0 auto 28px;
             color: var(--text-muted);
-            font-size: 0.96rem;
+            font-size: 0.95rem;
         }
 
-        /* Photo Contact Icons Bar (2 WhatsApp + 1 Facebook) */
+        /* تكبير أيقونات التواصل (1 واتساب + 2 فيسبوك) */
         .photo-contact-grid {
             display: flex;
             justify-content: center;
@@ -205,7 +259,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             transition: transform 0.3s ease;
         }
 
@@ -215,12 +269,12 @@
 
         .photo-icon-ring {
             position: relative;
-            width: 82px;
-            height: 82px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
-            padding: 3px;
+            padding: 3.5px;
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
         }
 
         .photo-icon-ring img {
@@ -237,40 +291,40 @@
             position: absolute;
             bottom: -2px;
             left: -2px;
-            width: 28px;
-            height: 28px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #fff;
-            font-size: 0.88rem;
-            border: 2px solid var(--bg-dark);
+            font-size: 1.05rem;
+            border: 2.5px solid var(--bg-dark);
         }
 
         .badge-wa { background: var(--whatsapp); }
         .badge-fb { background: var(--facebook); }
 
         .photo-icon-card span {
-            font-size: 0.88rem;
-            font-weight: 700;
+            font-size: 0.92rem;
+            font-weight: 800;
             color: var(--gold-light);
         }
 
         /* Sections General */
         section {
-            padding: 50px 5%;
-            max-width: 1050px;
+            padding: 45px 4%;
+            max-width: 900px;
             margin: 0 auto;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .section-title h2 {
-            font-size: 1.7rem;
+            font-size: 1.65rem;
             font-weight: 900;
             color: var(--gold);
             margin-bottom: 8px;
@@ -284,7 +338,7 @@
             border-radius: 2px;
         }
 
-        /* Interactive Clickable Banner Image */
+        /* Clickable Banner Image */
         .clickable-banner {
             width: 100%;
             max-width: 720px;
@@ -296,13 +350,12 @@
             position: relative;
             cursor: pointer;
             transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            user-select: none;
         }
 
         .clickable-banner:hover {
             transform: translateY(-3px);
             border-color: var(--gold-light);
-            box-shadow: 0 16px 35px rgba(212, 175, 55, 0.22);
+            box-shadow: 0 16px 35px rgba(212, 175, 55, 0.25);
         }
 
         .clickable-banner img {
@@ -310,7 +363,6 @@
             height: auto;
             max-height: 260px;
             object-fit: cover;
-            object-position: center;
             display: block;
         }
 
@@ -318,12 +370,12 @@
             position: absolute;
             bottom: 10px;
             left: 12px;
-            background: rgba(9, 10, 12, 0.85);
+            background: rgba(9, 10, 12, 0.88);
             color: var(--gold-light);
             border: 1px solid rgba(212, 175, 55, 0.5);
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 50px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -331,37 +383,96 @@
             backdrop-filter: blur(6px);
         }
 
-        .banner-tap-badge i {
-            transition: transform 0.3s ease;
+        /* About Office Section */
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 20px;
+            padding: 28px 22px;
+            max-width: 780px;
+            margin: 0 auto;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
         }
 
-        .clickable-banner.active .banner-tap-badge i {
-            transform: rotate(180deg);
+        .about-card .office-tagline {
+            text-align: center;
+            color: var(--gold-light);
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
         }
 
-        /* Collapsible Content Containers */
-        .collapsible-panel {
-            display: none;
-            margin-top: 25px;
-            animation: fadeSlideDown 0.35s ease forwards;
+        .about-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+            text-align: justify;
         }
 
-        .collapsible-panel.open {
-            display: block;
+        .vmv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
         }
 
-        @keyframes fadeSlideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .vmv-item {
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 14px;
+            padding: 18px 16px;
         }
 
-        /* Consultation Form Section */
+        .vmv-item h3 {
+            color: var(--gold);
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vmv-item p,
+        .vmv-item ul {
+            color: var(--text-main);
+            font-size: 0.88rem;
+            margin: 0;
+        }
+
+        .vmv-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .vmv-item ul li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .vmv-item ul li::before {
+            content: "•";
+            color: var(--gold);
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .disclaimer-box {
+            margin-top: 20px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.08);
+            border-right: 3px solid var(--gold);
+            color: var(--gold-light);
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Consultation Form Page */
         .consult-wrapper {
             background: var(--bg-card);
             border: 1px solid rgba(212, 175, 55, 0.3);
@@ -400,9 +511,9 @@
             background: var(--bg-input);
             border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 12px;
-            padding: 12px 15px;
+            padding: 12px 14px;
             color: var(--text-main);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             outline: none;
             transition: border-color 0.3s ease;
         }
@@ -418,22 +529,30 @@
             min-height: 110px;
         }
 
+        .day-preview {
+            margin-top: 4px;
+            font-size: 0.86rem;
+            color: var(--whatsapp);
+            font-weight: 700;
+            min-height: 20px;
+        }
+
         .submit-wa-btn {
             grid-column: 1 / -1;
             background: linear-gradient(135deg, #25d366, #1ebe57);
             color: #000;
             border: none;
             border-radius: 12px;
-            padding: 14px 20px;
-            font-size: 1.05rem;
+            padding: 12px 18px;
+            font-size: 0.98rem;
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-top: 8px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            gap: 8px;
+            margin-top: 6px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .submit-wa-btn:hover {
@@ -441,40 +560,46 @@
             box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
         }
 
-        /* Specialties Cards */
+        /* Specialties Cards with Generated Images */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            max-width: 720px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 780px;
             margin: 0 auto;
         }
 
         .service-card {
             background: var(--bg-card);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 16px;
-            padding: 25px 18px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 18px;
+            overflow: hidden;
             text-align: center;
             transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
         }
 
         .service-card:hover {
-            border-color: var(--gold);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.12);
+            border-color: var(--gold-light);
+            transform: translateY(-5px);
         }
 
-        .service-card i {
-            font-size: 2rem;
-            color: var(--gold);
-            margin-bottom: 12px;
+        .service-card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .service-card-body {
+            padding: 18px 16px;
         }
 
         .service-card h3 {
             font-size: 1.15rem;
             margin-bottom: 8px;
-            color: var(--text-main);
+            color: var(--gold-light);
         }
 
         .service-card p {
@@ -482,22 +607,22 @@
             font-size: 0.9rem;
         }
 
-        /* Office Location Box Only */
+        /* Office Location Box + Map Link */
         .location-box {
             background: var(--bg-card);
             border: 1px solid rgba(212, 175, 55, 0.3);
             border-radius: 18px;
-            padding: 32px 20px;
+            padding: 30px 20px;
             max-width: 720px;
             margin: 0 auto;
             text-align: center;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
         }
 
-        .location-box i {
-            font-size: 2.2rem;
+        .location-box i.main-pin {
+            font-size: 2.3rem;
             color: var(--gold);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .location-box h4 {
@@ -511,13 +636,32 @@
             color: var(--text-main);
             font-size: 1.02rem;
             font-weight: 600;
+            margin-bottom: 18px;
         }
 
-        /* Developer Footer Section */
+        .map-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--gold), #b59021);
+            color: #000;
+            padding: 10px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            transition: transform 0.25s ease;
+        }
+
+        .map-link-btn:hover {
+            transform: scale(1.04);
+        }
+
+        /* Developer Footer Section (Bigger Image) */
         .dev-footer {
             background: #050608;
             border-top: 1px solid rgba(212, 175, 55, 0.2);
-            padding: 45px 5% 30px;
+            padding: 45px 4% 30px;
             margin-top: 25px;
             text-align: center;
         }
@@ -528,26 +672,26 @@
             background: linear-gradient(145deg, #101217, #171a21);
             border: 1px solid rgba(37, 211, 102, 0.35);
             border-radius: 20px;
-            padding: 25px 20px;
+            padding: 28px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
 
         .dev-wa-avatar {
             position: relative;
-            width: 82px;
-            height: 82px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
             display: block;
-            border: 3px solid var(--whatsapp);
-            box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+            border: 3.5px solid var(--whatsapp);
+            box-shadow: 0 0 24px rgba(37, 211, 102, 0.35);
             transition: transform 0.3s ease;
         }
 
         .dev-wa-avatar:hover {
-            transform: scale(1.08);
+            transform: scale(1.06);
         }
 
         .dev-wa-avatar img {
@@ -561,24 +705,24 @@
 
         .dev-wa-avatar .wa-float {
             position: absolute;
-            bottom: -3px;
-            right: -3px;
+            bottom: 0;
+            right: 0;
             background: var(--whatsapp);
             color: #fff;
-            width: 28px;
-            height: 28px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
-            border: 2px solid #050608;
+            font-size: 1.05rem;
+            border: 2.5px solid #050608;
         }
 
         .dev-info h4 {
             font-family: 'Playfair Display', serif;
             color: #fff;
-            font-size: 1.25rem;
+            font-size: 1.32rem;
             letter-spacing: 0.5px;
             margin-bottom: 8px;
             direction: ltr;
@@ -621,17 +765,17 @@
                 grid-template-columns: 1fr;
             }
             .logo-text .ar-name {
-                font-size: 0.88rem;
+                font-size: 0.86rem;
             }
             .logo-text .en-name {
-                font-size: 0.64rem;
+                font-size: 0.62rem;
             }
             .photo-contact-grid {
-                gap: 18px;
+                gap: 16px;
             }
             .photo-icon-ring {
-                width: 76px;
-                height: 76px;
+                width: 88px;
+                height: 88px;
             }
         }
     </style>
@@ -640,78 +784,167 @@
 
     <!-- Header -->
     <header>
-        <a href="#" class="logo-brand">
+        <div class="logo-brand" onclick="showPage('homePage')">
             <img src="logo.png" alt="">
             <div class="logo-text">
                 <span class="ar-name">أ. سعيد حمدي دغيم</span>
                 <span class="en-name">Saed Hamdy Dogheim</span>
             </div>
-        </a>
-        <a href="#consultation" onclick="openConsultForm()" class="header-cta">
+        </div>
+        <button class="header-cta" onclick="showPage('consultPage')">
             <i class="fa-solid fa-scale-balanced"></i> احجز استشارة
-        </a>
+        </button>
     </header>
 
-    <!-- Hero Section -->
-    <div class="hero">
-        <div class="hero-avatar-wrapper">
-            <img src="profile.jpg" alt="" class="hero-avatar">
-            <div class="hero-badge"><i class="fa-solid fa-gavel"></i></div>
-        </div>
-        <h1>الأستاذ / سعيد حمدي دغيم</h1>
-        <div class="en-title">Counselor / Saed Hamdy Dogheim</div>
-        <div class="subtitle">محامي حر ومستشار قانوني</div>
-        <p>
-            نقدم خدمات قانونية متكاملة ودفاعاً احترافياً أمام كافة المحاكم، مع الالتزام التام بأعلى معايير الدقة والسرية لحماية حقوق موكلينا.
-        </p>
+    <!-- ================= الصفحة الرئيسية ================= -->
+    <div id="homePage" class="view-page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-avatar-wrapper">
+                <img src="profile.jpg" alt="" class="hero-avatar">
+                <div class="hero-badge"><i class="fa-solid fa-gavel"></i></div>
+            </div>
+            <h1>الأستاذ / سعيد حمدي دغيم</h1>
+            <div class="en-title">Counselor / Saed Hamdy Dogheim</div>
+            <div class="subtitle">محامي حر ومستشار قانوني</div>
+            <div class="credentials">ليسانس حقوق جامعة عين شمس • دبلومة في القانون الخاص</div>
+            <p>
+                نقدم خدمات قانونية متكاملة ودفاعاً احترافياً أمام كافة المحاكم، مع الالتزام التام بأعلى معايير الدقة والسرية لحماية حقوق موكلينا.
+            </p>
 
-        <!-- أيقونات التواصل: 2 واتساب + 1 فيسبوك -->
-        <div class="photo-contact-grid">
-            <!-- واتساب 1 -->
-            <a href="https://wa.me/201206781851" target="_blank" class="photo-icon-card">
-                <div class="photo-icon-ring">
-                    <img src="whatsapp.jpg" alt="">
-                    <div class="mini-badge badge-wa"><i class="fa-brands fa-whatsapp"></i></div>
-                </div>
-                <span>واتساب مباشر</span>
-            </a>
+            <!-- أيقونات التواصل: 1 واتساب + 2 فيسبوك (مكبّرة) -->
+            <div class="photo-contact-grid">
+                <!-- واتساب الرسمي -->
+                <a href="https://wa.me/201128114650" target="_blank" class="photo-icon-card">
+                    <div class="photo-icon-ring">
+                        <img src="whatsapp.jpg" alt="">
+                        <div class="mini-badge badge-wa"><i class="fa-brands fa-whatsapp"></i></div>
+                    </div>
+                    <span>واتساب مباشر</span>
+                </a>
 
-            <!-- واتساب 2 -->
-            <a href="https://wa.me/201206781851" target="_blank" class="photo-icon-card">
-                <div class="photo-icon-ring">
-                    <img src="phone.jpg" alt="">
-                    <div class="mini-badge badge-wa"><i class="fa-brands fa-whatsapp"></i></div>
-                </div>
-                <span>واتساب المكتب</span>
-            </a>
+                <!-- فيسبوك 1 -->
+                <a href="https://www.facebook.com/share/1do2ohkSxC/?mibextid=wwXIfr" target="_blank" class="photo-icon-card">
+                    <div class="photo-icon-ring">
+                        <img src="phone.jpg" alt="">
+                        <div class="mini-badge badge-fb"><i class="fa-brands fa-facebook-f"></i></div>
+                    </div>
+                    <span>فيسبوك المكتب</span>
+                </a>
 
-            <!-- فيسبوك -->
-            <a href="https://www.facebook.com/share/1do2ohkSxC/?mibextid=wwXIfr" target="_blank" class="photo-icon-card">
-                <div class="photo-icon-ring">
-                    <img src="facebook.jpg" alt="">
-                    <div class="mini-badge badge-fb"><i class="fa-brands fa-facebook-f"></i></div>
-                </div>
-                <span>فيسبوك</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- قسم احجز استشارتك (يفتح الفورم عند الضغط على الصورة) -->
-    <section id="consultation">
-        <div class="section-title">
-            <h2>احجز استشارتك القانونية</h2>
-            <div class="line"></div>
-        </div>
-
-        <div class="clickable-banner" id="consultBanner" onclick="toggleSection('consultPanel', 'consultBanner', 'consultHint')">
-            <img src="consult.jpg" alt="">
-            <div class="banner-tap-badge">
-                <span id="consultHint">اضغط لفتح نموذج الاستشارة</span>
-                <i class="fa-solid fa-chevron-down"></i>
+                <!-- فيسبوك 2 -->
+                <a href="https://www.facebook.com/share/1do2ohkSxC/?mibextid=wwXIfr" target="_blank" class="photo-icon-card">
+                    <div class="photo-icon-ring">
+                        <img src="facebook.jpg" alt="">
+                        <div class="mini-badge badge-fb"><i class="fa-brands fa-facebook-f"></i></div>
+                    </div>
+                    <span>فيسبوك</span>
+                </a>
             </div>
         </div>
 
-        <div class="collapsible-panel" id="consultPanel">
+        <!-- بانر الدخول لصفحة احجز استشارتك -->
+        <section>
+            <div class="section-title">
+                <h2>احجز استشارتك القانونية</h2>
+                <div class="line"></div>
+            </div>
+            <div class="clickable-banner" onclick="showPage('consultPage')">
+                <img src="consult.jpg" alt="">
+                <div class="banner-tap-badge">
+                    <span>اضغط للدخول وحجز استشارة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- بانر الدخول لصفحة التخصصات القانونية -->
+        <section>
+            <div class="section-title">
+                <h2>المجالات والتخصصات القانونية</h2>
+                <div class="line"></div>
+            </div>
+            <div class="clickable-banner" onclick="showPage('fieldsPage')">
+                <img src="fields.jpg" alt="">
+                <div class="banner-tap-badge">
+                    <span>اضغط لاستعراض التخصصات</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم عن المكتب -->
+        <section id="about">
+            <div class="section-title">
+                <h2>عن المكتب</h2>
+                <div class="line"></div>
+            </div>
+            <div class="about-card">
+                <div class="office-tagline">خبرة قانونية، رؤية استراتيجية، وحماية للحقوق</div>
+                <p>
+                    يُعد <strong>مكتب الأستاذ / سعيد حمدي دغيم للمحاماة والاستشارات القانونية</strong> (حاصل على ليسانس حقوق من جامعة عين شمس، ودبلومة في القانون الخاص) كيانًا قانونيًا يسعى إلى تقديم خدمات قانونية متكاملة وفق منهج مهني يقوم على الدقة في التحليل، والعمق في البحث القانوني، والاحترافية في معالجة المسائل والنزاعات القانونية.
+                </p>
+                <p>
+                    نعمل على توفير الدعم القانوني للأفراد والشركات، من خلال دراسة المراكز القانونية، وصياغة العقود، وتقديم الاستشارات، ومباشرة الدعاوى والإجراءات القضائية، مع الحرص على اختيار المسارات القانونية الأكثر ملاءمة لطبيعة كل حالة. ونؤمن بأن العمل القانوني لا يقتصر على التعامل مع النزاعات بعد نشوئها، بل يمتد إلى استباق المخاطر القانونية والحد منها، وتوفير الحماية القانونية اللازمة للحقوق والمصالح.
+                </p>
+
+                <div class="vmv-grid">
+                    <div class="vmv-item">
+                        <h3><i class="fa-solid fa-eye"></i> رؤيتنا</h3>
+                        <p>أن نكون نموذجًا مهنيًا متميزًا في تقديم الخدمات القانونية، قائمًا على الكفاءة والمصداقية والتطوير المستمر.</p>
+                    </div>
+                    <div class="vmv-item">
+                        <h3><i class="fa-solid fa-bullseye"></i> رسالتنا</h3>
+                        <p>تقديم حلول قانونية مدروسة، والدفاع عن الحقوق والمصالح المشروعة، وترسيخ قيم العدالة وسيادة القانون.</p>
+                    </div>
+                    <div class="vmv-item">
+                        <h3><i class="fa-solid fa-shield-halved"></i> قيمنا</h3>
+                        <ul>
+                            <li>المهنية والالتزام.</li>
+                            <li>النزاهة والشفافية.</li>
+                            <li>السرية وحماية مصالح العملاء.</li>
+                            <li>الدقة والبحث القانوني المتخصص.</li>
+                            <li>المسؤولية والجدية في أداء المهام.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="disclaimer-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    المعلومات المنشورة تعريفية، ولا تُعد استشارة قانونية أو ضماناً لنتيجة أي إجراء أو نزاع.
+                </div>
+            </div>
+        </section>
+
+        <!-- مقر المكتب (لوكيشن فقط + رابط الخرائط) -->
+        <section id="location">
+            <div class="section-title">
+                <h2>مقر المكتب</h2>
+                <div class="line"></div>
+            </div>
+            <div class="location-box">
+                <i class="fa-solid fa-location-dot main-pin"></i>
+                <h4>عنوان المكتب</h4>
+                <p>١٩ شارع أبوسعدة - الخصوص - القليوبية</p>
+                <a href="https://maps.apple.com/place?address=%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%85%D8%AD%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D8%AE%D8%B1%D8%A7%D8%B7%2030%D8%8C%20%E2%80%8F%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D8%8C%20%E2%80%8F%D8%A7%D9%84%D9%82%D9%84%D9%8A%D9%88%D8%A8%D9%8A%D8%A9%D8%8C%20%E2%80%8F%D9%85%D8%B5%D8%B1&coordinate=30.159544,31.307114&name=%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%84%D9%84%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7&place-id=IE9B2A901F98527C4&map=explore" target="_blank" class="map-link-btn">
+                    <i class="fa-solid fa-map-location-dot"></i> افتح الموقع على الخريطة
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= صفحة حجز الاستشارة المستقلة ================= -->
+    <div id="consultPage" class="view-page">
+        <div class="subpage-topbar">
+            <button class="back-home-btn" onclick="showPage('homePage')">
+                <i class="fa-solid fa-arrow-right"></i> العودة للرئيسية
+            </button>
+        </div>
+        <section>
+            <div class="section-title">
+                <h2>احجز استشارتك القانونية</h2>
+                <div class="line"></div>
+            </div>
             <div class="consult-wrapper">
                 <form class="consult-form" id="waConsultForm" onsubmit="sendToWhatsApp(event)">
                     <div class="form-group">
@@ -721,7 +954,7 @@
 
                     <div class="form-group">
                         <label for="clientPhone">رقم الهاتف / الواتساب *</label>
-                        <input type="tel" id="clientPhone" placeholder="مثال: 010xxxxxxxx" required>
+                        <input type="tel" id="clientPhone" placeholder="مثال: 011xxxxxxxx" required>
                     </div>
 
                     <div class="form-group">
@@ -740,73 +973,74 @@
                         </select>
                     </div>
 
+                    <!-- موعد الاستشارة: تاريخ يوم/شهر/سنة مع عرض اليوم الموافق -->
+                    <div class="form-group full-width">
+                        <label for="consultDate">موعد الاستشارة المفضل (يوم / شهر / سنة) *</label>
+                        <input type="date" id="consultDate" onchange="updateDayPreview()" required>
+                        <div id="dayPreview" class="day-preview"></div>
+                    </div>
+
                     <div class="form-group full-width">
                         <label for="caseDetails">تفاصيل القضية أو الاستشارة *</label>
                         <textarea id="caseDetails" placeholder="اشرح باختصار موضوع الاستشارة أو تفاصيل القضية..." required></textarea>
                     </div>
 
                     <button type="submit" class="submit-wa-btn">
-                        <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
                         احجز استشارتك (إرسال عبر واتساب)
                     </button>
                 </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    <!-- قسم التخصصات القانونية (يفتح القائمة عند الضغط على الصورة) -->
-    <section id="services">
-        <div class="section-title">
-            <h2>التخصصات القانونية</h2>
-            <div class="line"></div>
+    <!-- ================= صفحة التخصصات القانونية المستقلة ================= -->
+    <div id="fieldsPage" class="view-page">
+        <div class="subpage-topbar">
+            <button class="back-home-btn" onclick="showPage('homePage')">
+                <i class="fa-solid fa-arrow-right"></i> العودة للرئيسية
+            </button>
         </div>
-
-        <div class="clickable-banner" id="fieldsBanner" onclick="toggleSection('fieldsPanel', 'fieldsBanner', 'fieldsHint')">
-            <img src="fields.jpg" alt="">
-            <div class="banner-tap-badge">
-                <span id="fieldsHint">اضغط لعرض التخصصات</span>
-                <i class="fa-solid fa-chevron-down"></i>
+        <section>
+            <div class="section-title">
+                <h2>المجالات والتخصصات القانونية</h2>
+                <div class="line"></div>
             </div>
-        </div>
-
-        <div class="collapsible-panel" id="fieldsPanel">
             <div class="services-grid">
                 <div class="service-card">
-                    <i class="fa-solid fa-handcuffs"></i>
-                    <h3>القضايا الجنائية</h3>
-                    <p>الترافع والدفاع في كافة القضايا الجنائية والجنح أمام جميع درجات التقاضي.</p>
+                    <img src="criminal.jpg" alt="">
+                    <div class="service-card-body">
+                        <h3>القضايا الجنائية</h3>
+                        <p>الترافع والدفاع في كافة القضايا الجنائية والجنح أمام جميع درجات التقاضي.</p>
+                    </div>
                 </div>
+
                 <div class="service-card">
-                    <i class="fa-solid fa-file-contract"></i>
-                    <h3>القضايا المدنية</h3>
-                    <p>صياغة العقود، منازعات الملكية، الإيجارات، وكافة الدعاوى المدنية والتجارية.</p>
+                    <img src="civil.jpg" alt="">
+                    <div class="service-card-body">
+                        <h3>القضايا المدنية</h3>
+                        <p>صياغة العقود، منازعات الملكية، الإيجارات، وكافة الدعاوى المدنية والتجارية.</p>
+                    </div>
                 </div>
+
                 <div class="service-card">
-                    <i class="fa-solid fa-scale-unbalanced-flip"></i>
-                    <h3>قضايا التعويضات</h3>
-                    <p>المطالبة بالتعويضات المدنية والعمالية وتعويضات الحوادث بأعلى كفاءة قانونية.</p>
+                    <img src="compensation.jpg" alt="">
+                    <div class="service-card-body">
+                        <h3>قضايا التعويضات</h3>
+                        <p>المطالبة بالتعويضات المدنية والعمالية وتعويضات الحوادث بأعلى كفاءة قانونية.</p>
+                    </div>
                 </div>
+
                 <div class="service-card">
-                    <i class="fa-solid fa-people-roof"></i>
-                    <h3>قضايا الأسرة</h3>
-                    <p>دعاوى الأحوال الشخصية، النفقة، الحضانة، الخلع، وإثبات الحقوق الأسرية.</p>
+                    <img src="family.jpg" alt="">
+                    <div class="service-card-body">
+                        <h3>قضايا الأسرة</h3>
+                        <p>دعاوى الأحوال الشخصية، النفقة، الحضانة، الخلع، وإثبات الحقوق الأسرية.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- مقر المكتب (لوكيشن فقط) -->
-    <section id="contact">
-        <div class="section-title">
-            <h2>مقر المكتب</h2>
-            <div class="line"></div>
-        </div>
-        <div class="location-box">
-            <i class="fa-solid fa-location-dot"></i>
-            <h4>عنوان المكتب</h4>
-            <p>١٩ شارع أبوسعدة - الخصوص - القليوبية</p>
-        </div>
-    </section>
+        </section>
+    </div>
 
     <!-- نبذة مهندس البرمجيات في آخر الموقع -->
     <footer class="dev-footer">
@@ -826,35 +1060,41 @@
             </div>
         </div>
         <div class="copyright">
-            جميع الحقوق محفوظة © 2026 - مكتب الأستاذ سعيد حمدي دغيم للمحاماة
+            جميع الحقوق محفوظة © 2026 - مكتب الأستاذ سعيد حمدي دغيم للمحاماة والاستشارات القانونية
         </div>
     </footer>
 
     <!-- Scripts -->
     <script>
-        function toggleSection(panelId, bannerId, hintId) {
-            const panel = document.getElementById(panelId);
-            const banner = document.getElementById(bannerId);
-            const hint = document.getElementById(hintId);
-
-            const isOpen = panel.classList.toggle('open');
-            banner.classList.toggle('active', isOpen);
-
-            if (panelId === 'consultPanel') {
-                hint.textContent = isOpen ? 'اضغط لإغلاق النموذج' : 'اضغط لفتح نموذج الاستشارة';
-            } else if (panelId === 'fieldsPanel') {
-                hint.textContent = isOpen ? 'اضغط لإخفاء التخصصات' : 'اضغط لعرض التخصصات';
-            }
+        function showPage(pageId) {
+            document.querySelectorAll('.view-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function openConsultForm() {
-            const panel = document.getElementById('consultPanel');
-            const banner = document.getElementById('consultBanner');
-            const hint = document.getElementById('consultHint');
-            if (!panel.classList.contains('open')) {
-                panel.classList.add('open');
-                banner.classList.add('active');
-                hint.textContent = 'اضغط لإغلاق النموذج';
+        function getFormattedArabicDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            const year = parseInt(parts[0], 10);
+            const month = parseInt(parts[1], 10) - 1;
+            const day = parseInt(parts[2], 10);
+            const dateObj = new Date(year, month, day);
+
+            const daysAr = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const dayName = daysAr[dateObj.getDay()];
+            const formatted = `${parts[2]}/${parts[1]}/${parts[0]}`;
+            return `${formatted} (الموافق يوم ${dayName})`;
+        }
+
+        function updateDayPreview() {
+            const dateInput = document.getElementById('consultDate').value;
+            const preview = document.getElementById('dayPreview');
+            if (dateInput) {
+                preview.textContent = 'الموعد المختار: ' + getFormattedArabicDate(dateInput);
+            } else {
+                preview.textContent = '';
             }
         }
 
@@ -865,6 +1105,8 @@
             const phone = document.getElementById('clientPhone').value.trim();
             const address = document.getElementById('clientAddress').value.trim();
             const caseType = document.getElementById('caseType').value;
+            const dateVal = document.getElementById('consultDate').value;
+            const formattedDate = getFormattedArabicDate(dateVal);
             const details = document.getElementById('caseDetails').value.trim();
 
             const message = 
@@ -874,11 +1116,12 @@
 📱 *الهاتف:* ${phone}
 📍 *العنوان:* ${address}
 ⚖️ *نوع القضية:* ${caseType}
+📅 *موعد الاستشارة:* ${formattedDate}
 📝 *التفاصيل:* 
 ${details}
 ━━━━━━━━━━━━━━`;
 
-            const lawyerWhatsApp = "201206781851";
+            const lawyerWhatsApp = "201128114650";
             const url = `https://wa.me/${lawyerWhatsApp}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
